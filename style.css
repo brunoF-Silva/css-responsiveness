@@ -1,0 +1,445 @@
+/* --- 1. RESET & VARIABLES --- */
+:root {
+    --primary-color: hsl(250, 42%, 32%);
+    --accent-color: hsl(123, 37%, 35%);
+    --text-dark: #333;
+    --text-light: #f4f4f4;
+    --gap-md: 1.5rem;
+}
+
+* {
+    box-sizing: border-box; /* The Golden Rule */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.5; /* Fix for mystery gaps */
+}
+
+img {
+    display: block; /* Removes bottom whitespace bug on images */
+    max-width: 100%;
+}
+
+/* --- 2. MACRO LAYOUT (Grid Areas & Media Queries) --- */
+.app-layout {
+    display: grid;
+    min-height: 100dvh; /* Dynamic Viewport Height (Mobile Friendly) */
+
+    /* MOBILE DEFAULT (Phone) */
+    grid-template-columns: 1fr;
+    grid-template-rows: 70px auto 1fr auto auto; /* Header | Side | Content | ADS | Footer */
+    grid-template-areas:
+        "head"
+        "side"
+        "main"
+        "ads"
+        "foot";
+}
+
+/* --- 3. AREA ASSIGNMENTS --- */
+.main-header { grid-area: head; background-color: var(--primary-color); color: white;}
+.sidebar     { grid-area: side; background-color: #f0f0f0; }
+.content-area{ grid-area: main; background-color: white; padding: 2rem; }
+.ads-panel   { grid-area: ads;  background-color: #e0e0e0; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem;}
+.main-footer { grid-area: foot; background-color: #222; color: white; text-align: center; padding: 2rem; z-index: 50;}
+
+/* Hide the list for the Desktop view */
+.category-list { display: none; }
+
+.category-wrapper {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 90% 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+    " . category-btns . ";
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+    grid-area: category-btns;
+}
+
+.category-wrapper a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--accent-color);
+    text-decoration: none;
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 0 auto;
+    font-size: clamp(0.5rem, 0.9rem, 1rem);
+}
+
+/* --- 4. HEADER & NAV (Flexbox & Checkbox Hack) --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5rem; /* Padding creates the safe zone, NOT margins */
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-checkbox { display: none; } /* Hide the input */
+
+.nav-button {
+    display: flex; /* Visible only on mobile */
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+.icon-bar { width: 25px; height: 3px; background-color: white; }
+
+/* Mobile Menu Drawer */
+.nav-links {
+    position: absolute;
+    top: 100%; left: 0; width: 100%;
+    background-color: var(--primary-color);
+    flex-direction: column;
+    align-items: center;
+    display: none; /* Hidden by default */
+}
+.nav-links a {
+    color: white; text-decoration: none; padding: 1rem;
+    width: 100%; text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Logic: Checkbox checked -> Show Menu */
+.nav-checkbox:checked ~ .nav-links { display: flex; z-index: 100;}
+
+/* --- 5. SIDEBAR --- */
+/* Sidebar become sticky related to the top of the viewport */
+.sidebar {
+    position: sticky;
+    top: 70px;
+    z-index: 30;
+}
+
+/* For mobile view, align the title and the button container at the center (2x1)*/
+.sidebar-layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Specific formatting adjustments */
+@media ( 383px <= width <= 529px ) {
+    .category-wrapper {
+        grid-template-columns: 1fr 65% 1fr;
+        /* Preventing an in-line element from wrapping to a new line */
+        white-space: nowrap;
+    }
+    .category-wrapper a {
+        font-size: 0.8rem;
+    }
+}
+
+/* Define the elements that will act as containers */
+.sidebar {
+    /* This property tells the browser to observe the inline size
+    (width) of the element */
+    container-type: inline-size;
+    /* Add some basic styling so they are visible */
+    border: 2px dashed red;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.mobile-tailored-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap:3px;
+    margin: 0 3px;
+}
+.mobile-recommendation {
+    background-color: rgba(207, 109, 183, 0.719);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+    padding: 10px 10px;
+    container-type: inline-size; 
+    container-name: footer; /* Optional, but good for organization */
+    width: 50%;
+    height: auto;
+}
+.desktop-recommendation {
+    display: none;
+}
+
+.on-sale {
+    background-color: rgba(247, 244, 115, 0.719);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+    padding: 10px 10px;
+    container-type: inline-size; 
+    container-name: footer; /* Optional, but good for organization */
+    width: 50%;
+    height: auto;
+}
+
+
+
+/* The Container Query */
+/* "Hey .user-card, if your PARENT is bigger than 735px
+don't let the buttons break into a new line" min-width: 366px 408px */
+
+@container ( max-width: 1008px ) {
+    .card-footer {
+        flex-direction: column;
+    }
+
+    .desktop-recommendation {
+        display: none;
+    }
+}
+
+/* Desktop\Tablet Nav Reset */
+@media (width >= 768px) {
+    /* .app-layout {
+        grid-template-columns: 200px 1fr; /* Sidebar | Content | ADS
+        grid-template-areas:
+            "head head"
+            "side main"
+            "side main"
+            "ads ads"
+            "foot foot";
+    } */
+    .nav-button { display: none; } /* Hide Hamburger */
+    .nav-links {
+        position: static;
+        display: flex; /* Always show */
+        flex-direction: row;
+        background-color: transparent;
+        width: auto;
+    }
+    .nav-links a { border: none; width: auto; }
+
+    /* --- Category Grid reframe --- */
+    .category-wrapper {
+        grid-template-columns: 1fr 55% 1fr;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+/* DESKTOP (Example: > 1024px) */
+@media (width >= 1024px) {
+    .app-layout {
+        grid-template-rows: 70px auto 1fr auto;
+        grid-template-columns: 220px 1fr 200px;
+        /* The footer is centered, leaving empty space on sides */
+        grid-template-areas:
+            "head head head"
+            "side main ads "
+            "foot foot foot";
+    }
+
+    /* For a vertical sidebar, place the items at the beginning */
+    .sidebar-layout {
+        justify-content: flex-start;
+    }
+
+    /*  Vertically, The height of the "list" must be smaller than
+    the area/sidebar's height (sticky) */
+    .sidebar-layout {
+        position: sticky;
+        top: 70px;
+    }
+
+    /* Forget the button grid, show the categories as a simple block element */
+    .category-wrapper {
+        display: block;
+        padding: 0 1rem;
+    }
+
+    /* Hide the button grid for the Mobile view */
+    .category-grid {
+        display: none;
+    }
+
+    /* Disclosure the list for the Desktop view */
+    .category-list { display: block; }
+    .category-wrapper ul {
+        list-style-type: none;
+    }
+    .category-wrapper li {
+    margin-bottom: 5px;
+    }
+
+    .mobile-tailored-content {
+        display: block;
+    }
+
+    .desktop-recommendation {
+        background-color: rgba(109, 109, 207, 0.719);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 50px;
+        padding: 10px 10px;
+        background-color: green;
+    }
+
+    .on-sale {
+        width: 100%;
+    }
+    .mobile-recommendation {
+        display: none;
+    }
+
+
+}
+
+/* --- 6. LOGO --- */
+.logo {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Always square */
+    background-color: #ccc;
+}
+
+/* --- 7. TYPOGRAPHY (Fluid) --- */
+.hero-title {
+    /* Clamps between 2rem and 4rem depending on screen width */
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+
+/* --- 8. PRODUCT GRID (The "Intrinsic" Layout) --- */
+.products-grid {
+    display: grid;
+    /* The Magic Line: Auto-fit columns, min 250px, max 1fr */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+
+/* --- 9. CARD COMPONENT (Aspect Ratio & Sticky Footer) --- */
+.card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Stack vertically */
+    height: 100%; /* Fill the grid cell height */
+    background: white;
+    transition: transform 0.2s; /* Prep for interaction */
+}
+
+.image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Always square */
+    background-color: #ccc;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Crop, don't squish */
+}
+
+.card-body {
+    padding: 1rem;
+    flex-grow: 1; /* EXPAND to fill empty space */
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.card-title { font-size: 1.25rem; margin: 0; line-height: 1.2; }
+.card-desc  { font-size: 0.9rem; color: #666; margin: 0; }
+
+.card-footer {
+    padding: 1rem;
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto; /* Fallback safety for sticky bottom */
+}
+
+.btn-buy {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+/* --- 10. FLEX WRAP GALLERY --- */
+.gallery-section { text-align: center; }
+
+.flex-gallery {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping */
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.photo-item {
+    /* Grow, Shrink, Basis */
+    flex: 1 1 200px;
+    height: 150px;
+    background-color: #ccc;
+}
+
+.photo-item img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+/* --- 11. ADS PANEL (Absolute Positioning Demo) --- */
+.ad-box {
+    background-color: yellowgreen;
+    height: 150px;
+    position: relative; /* Anchor for absolute button */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-ad {
+    position: absolute;
+    top: 5px; right: 5px;
+    background: red; color: white;
+    border: none; border-radius: 50%;
+    width: 24px; height: 24px;
+    cursor: pointer;
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Front-end Layout 2026</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    
+    <div class="app-layout">
+        
+        <header class="main-header">
+            <div class="logo">
+                <div class="logo-wrapper">
+                    <img src="./img/logo.png" alt="Logo" class="product-img">
+                </div>
+                <div class="brand-text">
+                    BRAND
+                </div>
+            </div>
+
+            <input type="checkbox" id="nav-toggle" class="nav-checkbox">
+            <label for="nav-toggle" class="nav-button" aria-label="Toggle Menu">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </label>
+
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Shop</a>
+                <a href="#">Team</a>
+                <a href="#">Contact</a>
+            </nav>
+
+            <div class="cart-icon" aria-label="Shopping Cart">🛒 <span class="badge">3</span></div>
+        </header>
+
+        <aside class="sidebar">
+            <div class="sidebar-layout">
+                <h3>Categories</h3>
+                <div class="category-wrapper">
+                    <div class="category-grid">
+                        <a href="#" class="eletronics">Electronics</a>
+                        <a href="#" class="fashion">Fashion</a>
+                        <a href="#" class="home-garden">Home & Garden</a>
+                        <a href="#" class="sports">Sports</a>
+                    </div>
+                    <ul class="category-list">
+                        <li><a href="#">Electronics</a></li>
+                        <li><a href="#">Fashion</a></li>
+                        <li><a href="#">Home & Garden</a></li>
+                        <li><a href="#">Sports</a></li>
+                    </ul>
+                    <div class="desktop-recommendation">
+                        <h3>You May Like:</h3>
+                        <article class="card">
+                            <div class="image-wrapper">
+                                <img src="./img/product.jpg" alt="Sunglasses" class="product-img">
+                            </div>
+                            <div class="card-body">
+                                <h2 class="card-title">Sunglasses</h2>
+                                <p class="card-desc">UV400 protection.</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="price">$45.00</span>
+                                <button class="btn-buy">Add to Cart</button>
+                            </div>
+                        </article>
+                    </div>                    
+                </div>
+            </div>
+            
+        </aside>
+
+        <main class="content-area">
+            
+            <section class="hero">
+                <h1 class="hero-title">Discover the Future of Shopping</h1>
+                <p class="hero-subtitle">Responsive, accessible, and performant layouts.</p>
+            </section>
+
+            <section class="products-grid">
+                
+                <article class="card">
+                    <div class="image-wrapper">
+                        <img src="./img/product.jpg" alt="Minimalist Watch" class="product-img">
+                    </div>
+                    <div class="card-body">
+                        <h2 class="card-title">Minimalist Watch</h2>
+                        <p class="card-desc">A beautiful timepiece that respects your aspect ratio settings.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">$120.00</span>
+                        <button class="btn-buy">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="image-wrapper">
+                        <img src="./img/product.jpg" alt="Running Shoes" class="product-img">
+                    </div>
+                    <div class="card-body">
+                        <h2 class="card-title">Pro Running Shoes</h2>
+                        <p class="card-desc">These shoes feature breathable mesh, ergonomic soles, and a very long description to test if the 'flex-grow' property correctly pushes the price to the bottom of the card.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">$85.00</span>
+                        <button class="btn-buy">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="image-wrapper">
+                        <img src="./img/product.jpg" alt="Leather Bag" class="product-img">
+                    </div>
+                    <div class="card-body">
+                        <h2 class="card-title">Leather Bag</h2>
+                        <p class="card-desc">Premium quality leather.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">$200.00</span>
+                        <button class="btn-buy">Add to Cart</button>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="image-wrapper">
+                        <img src="./img/product.jpg" alt="Sunglasses" class="product-img">
+                    </div>
+                    <div class="card-body">
+                        <h2 class="card-title">Sunglasses</h2>
+                        <p class="card-desc">UV400 protection.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">$45.00</span>
+                        <button class="btn-buy">Add to Cart</button>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="gallery-section">
+                <h2>Our Team (Flex Wrap)</h2>
+                <div class="flex-gallery">
+                    <div class="photo-item"><img src="./img/banner.jpg" alt="Team 1"></div>
+                    <div class="photo-item"><img src="./img/banner.jpg" alt="Team 2"></div>
+                    <div class="photo-item"><img src="./img/banner.jpg" alt="Team 3"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <aside class="ads-panel">
+            <div class="ad-box">
+                <span>Ad Space</span>
+                <button class="close-ad" aria-label="Close Ad">×</button>
+            </div>
+            <div class="ad-box">
+                <span>Ad Space</span>
+                <button class="close-ad" aria-label="Close Ad">×</button>
+            </div>
+
+            <div class="mobile-tailored-content">
+                <div class="on-sale">
+                    <h3>Special Offer!</h3>
+                    <article class="card">
+                        <div class="image-wrapper">
+                            <img src="./img/product.jpg" alt="Running Shoes" class="product-img">
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Pro Running Shoes</h2>
+                            <p class="card-desc">These shoes feature breathable mesh, ergonomic soles, and a very long description to test if the 'flex-grow' property correctly pushes the price to the bottom of the card.</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">$85.00</span>
+                            <button class="btn-buy">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>   
+                <br>
+                <div class="mobile-recommendation">
+                    <h3>You May Also Like:</h3>
+                    <article class="card">
+                        <div class="image-wrapper">
+                            <img src="./img/product.jpg" alt="Sunglasses" class="product-img">
+                        </div>
+                        <div class="card-body">
+                            <h2 class="card-title">Sunglasses</h2>
+                            <p class="card-desc">UV400 protection.</p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">$45.00</span>
+                            <button class="btn-buy">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </aside>
+
+        <footer class="main-footer">
+            <p>&copy; 2026 Bruno Dev Inc.</p>
+        </footer>
+
+    </div>
+</body>
+</html>
